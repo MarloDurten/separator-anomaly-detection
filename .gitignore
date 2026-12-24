@@ -1,0 +1,6 @@
+data/raw/
+data/parquet/
+data/store/
+ims_unpacked/
+__pycache__/
+.ipynb_checkpoints/
