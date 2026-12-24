@@ -19,6 +19,7 @@
 | `separator_model.py` | модель смены сепаратора и её параметры |
 | `build_dashboard.py` | сборка дашборда |
 | `dashboard.html` | готовый дашборд, открывается в браузере |
+| `data/parquet/openfda.parquet` | копия данных openFDA на случай недоступности сайта |
 
 ## Запуск
 
@@ -28,13 +29,24 @@
 
 Если сайт источника недоступен, используется копия данных из прошлого запуска. Данные MTConnect и openFDA обновляются, поэтому их объём при новом запуске может немного отличаться.
 
+## Если openFDA недоступен
+
+> **Важно.** Данные openFDA для этой работы загружены с использованием VPN. Без него сайт `api.fda.gov` может не ответить или вернуть ошибку 403.
+
+Поэтому готовая выгрузка от 23.12.2026 (6 008 записей) лежит в репозитории: [`data/parquet/openfda.parquet`](data/parquet/openfda.parquet).
+
+- **Репозиторий скачан целиком** (`git clone` или Download ZIP): ничего делать не нужно, файл уже на месте.
+- **Скачаны только ноутбуки:** создайте рядом с ними папку `data/parquet` и положите туда `openfda.parquet`, не меняя имя.
+
+Если сайт не ответит, `TOBD_kursovaya.ipynb` сам возьмёт этот файл и напишет «openfda: копия от …». Дата в сообщении – это дата сохранения файла на вашем диске, сами данные выгружены 23.12.2026. Если ответит, файл заменится свежей выгрузкой, и число записей может немного отличаться.
+
 ## Источники данных
 
 - [MetroPT-3](https://archive.ics.uci.edu/dataset/791/metropt+3+dataset), UCI, CC BY 4.0
 - [IMS Bearings](https://data.nasa.gov/dataset/ims-bearings), NASA
 - [MTConnect](https://demo.mtconnect.org), демонстрационный сервер
 - Eurostat, набор `apro_mk_colm`
-- openFDA, Food Enforcement Reports
+- openFDA, Food Enforcement Reports (копия в репозитории)
 
 ## Ограничения
 

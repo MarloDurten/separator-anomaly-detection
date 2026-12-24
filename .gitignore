@@ -1,5 +1,6 @@
 data/raw/
-data/parquet/
+data/parquet/*
+!data/parquet/openfda.parquet
 data/store/
 ims_unpacked/
 __pycache__/
